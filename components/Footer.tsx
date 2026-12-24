@@ -109,7 +109,7 @@ export const Footer: React.FC = () => {
               </li>
               <li className="flex items-center gap-3">
                 <Mail className="w-5 h-5 text-secondary flex-shrink-0" />
-                <a href="mailto:info@kcgiedu.org" className="text-black hover:text-primary transition-colors">info@kcgiedu.org</a>
+                <a href="mailto:admissions@kcgiedu.org" className="text-black hover:text-primary transition-colors">admissions@kcgiedu.org</a>
               </li>
             </ul>
           </div>
