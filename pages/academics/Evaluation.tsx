@@ -32,7 +32,7 @@ export const Evaluation: React.FC = () => (
           </div>
         </div>
         
-        <div className="bg-primary p-12 rounded-[3.5rem] text-white shadow-2xl relative overflow-hidden">
+        <div className="bg-primary p-12 rounded-2xl text-white shadow-2xl relative overflow-hidden">
            <h3 className="text-2xl font-serif font-bold text-secondary mb-8">Grading Metrics</h3>
            <div className="space-y-6">
               {[
@@ -52,7 +52,7 @@ export const Evaluation: React.FC = () => (
         </div>
       </div>
 
-      <div className="bg-gray-50 p-12 rounded-[3rem] border border-gray-100">
+      <div className="bg-gray-50 p-12 rounded-2xl border border-gray-100">
          <h3 className="text-2xl font-serif font-bold text-primary mb-6">Examination Grievance Redressal</h3>
          <p className="text-sm text-gray-500 font-medium leading-relaxed mb-8">Any discrepancies in valuation or internal marking can be formally addressed through the Academic Controller's office within 7 days of result declaration.</p>
          <div className="flex flex-wrap gap-4">

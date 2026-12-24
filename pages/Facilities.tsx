@@ -57,33 +57,33 @@ export const Facilities: React.FC = () => {
   ];
 
   return (
-    <div className="pt-24 min-h-screen">
-      <div className="bg-primary py-20 relative overflow-hidden">
-        <div className="container mx-auto px-6 relative z-10">
-          <h1 className="text-5xl font-serif font-bold text-white mb-4">Campus Facilities</h1>
-          <p className="text-xl text-white/70 max-w-2xl">Modern infrastructure designed to support academic excellence and holistic student development.</p>
+    <div className="pt-16 md:pt-20 min-h-screen bg-white">
+      <div className="bg-primary py-12 md:py-16 border-b border-primary/10">
+        <div className="container mx-auto px-6">
+          <h1 className="text-3xl md:text-5xl font-serif font-bold text-white mb-3">Campus Facilities</h1>
+          <p className="text-base md:text-lg text-white/80 max-w-2xl">Modern infrastructure designed to support academic excellence and holistic student development.</p>
         </div>
       </div>
 
-      <div className="container mx-auto px-6 py-24">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div className="container mx-auto px-6 py-14 md:py-20">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
           {facilityList.map((f, i) => (
-            <div key={i} className="group bg-white rounded-3xl overflow-hidden shadow-sm border border-gray-100 hover:shadow-xl transition-all">
-              <div className="h-56 overflow-hidden relative">
-                <img src={f.img} alt={f.title} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
-                <div className="absolute top-4 left-4 w-12 h-12 bg-white rounded-xl flex items-center justify-center text-primary shadow-lg">
-                  <f.icon className="w-6 h-6" />
+            <div key={i} className="group bg-white rounded-2xl overflow-hidden border border-gray-200/80 shadow-sm hover:shadow-md transition-shadow flex flex-col">
+              <div className="h-52 overflow-hidden relative">
+                <img src={f.img} alt={f.title} loading="lazy" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                <div className="absolute top-3.5 left-3.5 w-10 h-10 bg-white rounded-lg flex items-center justify-center text-primary shadow-sm">
+                  <f.icon className="w-5 h-5" />
                 </div>
               </div>
-              <div className="p-6">
-                <h3 className="text-xl font-serif font-bold text-primary mb-3">{f.title}</h3>
-                <p className="text-sm text-customText leading-relaxed mb-5">{f.desc}</p>
-                <div className="flex gap-4 border-t pt-5">
-                  <div className="flex items-center gap-2 text-xs font-bold text-gray-400 uppercase tracking-wider">
-                    <ShieldCheck className="w-3 h-3 text-secondary"/> Secure
+              <div className="p-6 flex flex-col flex-grow">
+                <h3 className="text-xl font-serif font-bold text-primary mb-2">{f.title}</h3>
+                <p className="text-sm text-mutedText leading-relaxed mb-5 flex-grow">{f.desc}</p>
+                <div className="flex gap-4 border-t border-gray-100 pt-4">
+                  <div className="flex items-center gap-1.5 text-xs font-semibold text-mutedText uppercase tracking-wider">
+                    <ShieldCheck className="w-3.5 h-3.5 text-secondary"/> Secure
                   </div>
-                  <div className="flex items-center gap-2 text-xs font-bold text-gray-400 uppercase tracking-wider">
-                    <Wifi className="w-3 h-3 text-secondary"/> High-Speed
+                  <div className="flex items-center gap-1.5 text-xs font-semibold text-mutedText uppercase tracking-wider">
+                    <Wifi className="w-3.5 h-3.5 text-secondary"/> High-Speed
                   </div>
                 </div>
               </div>
@@ -91,15 +91,10 @@ export const Facilities: React.FC = () => {
           ))}
         </div>
 
-        <div className="mt-24 bg-gray-50 rounded-3xl p-8 md:p-12 text-center">
-          <h2 className="text-3xl font-serif font-bold text-primary mb-8">Virtual Campus Tour</h2>
-          <div className="aspect-video max-w-4xl mx-auto bg-black rounded-2xl overflow-hidden shadow-2xl relative">
-             <div className="absolute inset-0 flex items-center justify-center bg-black/40 group cursor-pointer">
-                <div className="w-16 h-16 bg-secondary rounded-full flex items-center justify-center text-white transform group-hover:scale-110 transition-transform">
-                   <div className="w-0 h-0 border-t-[8px] border-t-transparent border-l-[14px] border-l-white border-b-[8px] border-b-transparent ml-1.5"/>
-                </div>
-             </div>
-             <img src="/assets/images/opt/sla-9058-y5xdri.webp" alt="KCGI campus in Yelahanka, Bengaluru" loading="lazy" className="w-full h-full object-cover opacity-60" />
+        <div className="mt-16 bg-surface rounded-2xl p-6 md:p-10 border border-gray-200/80 text-center">
+          <h2 className="text-2xl md:text-3xl font-serif font-bold text-primary mb-6">Campus Glimpse</h2>
+          <div className="aspect-video max-w-4xl mx-auto bg-black rounded-xl overflow-hidden shadow-md relative">
+             <img src="/assets/images/opt/sla-9058-y5xdri.webp" alt="KCGI campus in Yelahanka, Bengaluru" loading="lazy" className="w-full h-full object-cover opacity-90" />
           </div>
         </div>
       </div>

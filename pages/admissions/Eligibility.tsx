@@ -81,7 +81,7 @@ export const Eligibility: React.FC = () => {
       <div className="space-y-12">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {eligibilityData.map((cat, i) => (
-            <div key={i} className="p-8 bg-gray-50 rounded-[3rem] border border-gray-100 hover:bg-white hover:shadow-2xl transition-all group flex flex-col">
+            <div key={i} className="p-8 bg-gray-50 rounded-2xl border border-gray-100 hover:bg-white hover:shadow-2xl transition-all group flex flex-col">
               <div>
                 <h3 className="text-lg font-bold text-primary mb-1">{cat.unit}</h3>
                 {cat.subtitle && <p className="text-xs font-bold uppercase text-secondary tracking-wider mb-6">{cat.subtitle}</p>}

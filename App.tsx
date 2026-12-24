@@ -53,14 +53,22 @@ const AdminDashboard = lazy(() => import('./pages/admin/AdminDashboard'));
 import { AdmissionPopup } from './components/AdmissionPopup';
 import { DynamicRouteSEO } from './components/DynamicRouteSEO';
 
+const Admission2027Redirect: React.FC = () => {
+  React.useEffect(() => {
+    window.location.replace('/admission2027');
+  }, []);
+  return <div className="min-h-screen" aria-busy="true" />;
+};
+
 const App: React.FC = () => {
   return (
     <Router>
       <DynamicRouteSEO />
       <div className="flex flex-col min-h-screen">
+        <a href="#main-content" className="skip-link">Skip to main content</a>
         <AdmissionPopup />
         <Header />
-        <main className="flex-grow">
+        <main id="main-content" className="flex-grow">
           <Suspense fallback={<div className="min-h-screen" aria-busy="true" />}>
           <Routes>
             <Route path="/" element={<Home />} />
@@ -101,6 +109,7 @@ const App: React.FC = () => {
             <Route path="/admissions/international" element={<InternationalAdmissions />} />
             <Route path="/admissions/scholarships" element={<Scholarships />} />
             <Route path="/admissions/fees" element={<FeesStructure />} />
+            <Route path="/admission2027" element={<Admission2027Redirect />} />
             <Route path="/apply" element={<Apply />} />
             
             {/* Other Main Sections */}

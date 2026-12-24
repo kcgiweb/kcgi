@@ -27,7 +27,7 @@ export const InternationalAdmissions: React.FC = () => (
             ))}
           </div>
         </div>
-        <div className="aspect-square bg-gray-100 rounded-[4rem] overflow-hidden shadow-2xl relative">
+        <div className="aspect-square bg-gray-100 rounded-2xl overflow-hidden shadow-2xl relative">
           <img src="/assets/images/opt/separate-hostels.webp" loading="lazy" className="w-full h-full object-cover" alt="Separate student hostels at KCGI, Yelahanka" />
           <div className="absolute inset-0 bg-primary/20" />
         </div>

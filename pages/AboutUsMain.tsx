@@ -15,7 +15,7 @@ import {
   Sparkles,
   ArrowUpRight
 } from 'lucide-react';
-import { INSTITUTIONS } from '../constants';
+import { INSTITUTIONS, ACADEMIC_YEAR } from '../constants';
 
 export const AboutUsMain: React.FC = () => {
   useEffect(() => {
@@ -23,52 +23,49 @@ export const AboutUsMain: React.FC = () => {
   }, []);
 
   return (
-    <div className="pt-24 min-h-screen bg-white">
+    <div className="pt-16 md:pt-20 min-h-screen bg-white">
       {/* Header & Breadcrumb */}
-      <div className="bg-primary py-24 relative overflow-hidden">
-        <div className="absolute inset-0 bg-[url('/assets/images/opt/homeabout.webp')] bg-cover bg-center opacity-10 mix-blend-overlay" />
+      <div className="bg-primary py-14 md:py-20 relative overflow-hidden">
+        <div className="absolute inset-0 bg-[url('/assets/images/opt/homeabout.webp')] bg-cover bg-center opacity-10" />
         <div className="container mx-auto px-6 relative z-10 text-white">
-          <nav className="flex items-center gap-2 text-white/60 text-xs font-bold uppercase tracking-widest mb-6">
+          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-white/70 text-xs font-semibold uppercase tracking-wider mb-5">
             <Link to="/" className="hover:text-white transition-colors">Home</Link>
-            <ChevronRight className="w-3 h-3" />
+            <ChevronRight className="w-3.5 h-3.5" />
             <span className="text-secondary">About the Group</span>
           </nav>
-          <h1 className="text-5xl md:text-6xl font-serif font-bold leading-tight fade-in-left">A Global Academic <br /> Conglomerate</h1>
-          <p className="text-lg text-white/70 font-light max-w-2xl mt-6">
+          <h1 className="text-3xl md:text-5xl font-serif font-bold leading-tight fade-in-left">A Global Academic Conglomerate</h1>
+          <p className="text-base md:text-lg text-white/80 max-w-2xl mt-4">
             Pioneering educational standards in India since 1997 with 11 premier institutions dedicated to professional excellence.
           </p>
         </div>
-        <div className="absolute right-0 top-0 h-full w-1/3 bg-secondary/10 -skew-x-12 translate-x-20" />
       </div>
 
       {/* About the Group – Overview */}
-      <section className="py-24 bg-white overflow-hidden">
+      <section className="py-14 md:py-20 bg-white">
         <div className="container mx-auto px-6">
-          <div className="flex flex-col lg:flex-row gap-20 items-center">
-            <div className="lg:w-1/2 space-y-8">
-              <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary/5 rounded-full text-primary font-bold text-xs uppercase tracking-widest">
-                <Globe className="w-4 h-4 text-secondary" /> Academic Legacy
+          <div className="flex flex-col lg:flex-row gap-12 lg:gap-16 items-center">
+            <div className="lg:w-1/2 space-y-6">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-primary/5 rounded-lg text-primary font-semibold text-xs uppercase tracking-wider">
+                <Globe className="w-3.5 h-3.5 text-secondary" /> Academic Legacy
               </div>
-              <h2 className="text-4xl md:text-5xl font-serif font-bold text-primary leading-tight">Nurturing Intellectual Growth Since 1997</h2>
-              <div className="prose prose-lg text-black font-bold leading-relaxed space-y-6">
-                <p className="text-xl text-primary font-medium italic">"We represent the future of multi-disciplinary professional training in Bengaluru."</p>
+              <h2 className="text-3xl md:text-4xl font-serif font-bold text-primary leading-tight">Nurturing Intellectual Growth Since 1997</h2>
+              <div className="text-customText leading-relaxed space-y-4 text-base">
+                <p className="text-lg text-primary font-serif italic">"We represent the future of multi-disciplinary professional training in Bengaluru."</p>
                 <p>
-                  Established by the <strong>Karnataka Educational Trust</strong>, our group has evolved into a powerhouse of knowledge across healthcare, legal, management, and foundational sciences since its inception in 1997.
+                  Established by the <strong className="font-semibold text-gray-900">Karnataka Educational Trust</strong>, our group has evolved into a centre of knowledge across healthcare, legal, management, and foundational sciences since its inception in 1997.
                 </p>
-                <p>
-                  Our sprawling 25-acre integrated campus hosts state-of-the-art research laboratories, digital classrooms, and extensive library systems serving thousands of students from 20+ countries.
+                <p className="text-mutedText">
+                  Our 25-acre integrated campus hosts dedicated research laboratories, digital classrooms, and extensive library systems serving students from over 20 countries.
                 </p>
               </div>
-              <div className="flex flex-wrap gap-4 pt-4">
-                <Link to="/about/overview" className="bg-primary text-white px-8 py-3 rounded-lg font-bold text-sm flex items-center gap-2 hover:bg-secondary transition-all shadow-xl shadow-primary/20">Full History <ArrowRight className="w-4 h-4" /></Link>
-                <Link to="/contact" className="border-2 border-primary text-primary px-8 py-3 rounded-lg font-bold text-sm hover:bg-primary/5 transition-all">Visit Campus</Link>
+              <div className="flex flex-wrap gap-3 pt-2">
+                <Link to="/about/overview" className="bg-primary text-white px-7 py-3 rounded-lg font-semibold text-sm inline-flex items-center gap-2 hover:bg-secondary transition-colors shadow-sm">Full History <ArrowRight className="w-4 h-4" /></Link>
+                <Link to="/contact" className="border border-primary text-primary px-7 py-3 rounded-lg font-semibold text-sm hover:bg-primary/5 transition-colors">Visit Campus</Link>
               </div>
             </div>
-            <div className="lg:w-1/2 relative">
-              <div className="aspect-square bg-secondary/10 absolute -inset-10 rounded-3xl -rotate-6" />
-              <div className="aspect-square bg-primary absolute -inset-10 rounded-3xl translate-x-4 translate-y-4 opacity-5" />
-              <div className="relative z-10 aspect-square rounded-3xl overflow-hidden shadow-2xl">
-                <img src="/assets/images/opt/homeabout.webp" className="w-full h-full object-cover transform hover:scale-105 transition-transform duration-1000" alt="Institutional Campus" />
+            <div className="lg:w-1/2">
+              <div className="aspect-[4/3] rounded-2xl overflow-hidden shadow-lg border border-gray-200/80">
+                <img src="/assets/images/opt/homeabout.webp" className="w-full h-full object-cover hover:scale-[1.03] transition-transform duration-500" alt="Institutional Campus" />
               </div>
             </div>
           </div>
@@ -76,122 +73,114 @@ export const AboutUsMain: React.FC = () => {
       </section>
 
       {/* Statistics Grid */}
-      <section className="py-24 bg-gray-50">
+      <section className="py-14 md:py-16 bg-surface border-y border-gray-100">
         <div className="container mx-auto px-6">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-5 md:gap-6">
             {[
-              { label: 'Group Institutions', value: '11+', color: 'text-orange-500' },
-              { label: 'Programs & Streams', value: '45+', color: 'text-blue-500' },
-              { label: 'Research Scholars', value: '250+', color: 'text-green-500' },
-              { label: 'Years of Trust', value: '29', color: 'text-red-500' }
+              { label: 'Group Institutions', value: '11+' },
+              { label: 'Programs & Streams', value: '45+' },
+              { label: 'Research Scholars', value: '250+' },
+              { label: 'Years of Trust', value: '29' }
             ].map((s, i) => (
-              <div key={i} className="bg-white p-8 rounded-3xl border border-gray-100 text-center shadow-lg hover:shadow-2xl transition-all group overflow-hidden relative">
-                <div className="absolute top-0 right-0 w-24 h-24 bg-primary/5 rounded-full -translate-y-12 translate-x-12 group-hover:scale-150 transition-transform duration-700" />
-                <span className={`block text-5xl font-bold ${s.color} mb-3 relative z-10`}>{s.value}</span>
-                <span className="text-xs font-bold uppercase tracking-wider text-gray-400 relative z-10">{s.label}</span>
+              <div key={i} className="bg-white p-6 md:p-7 rounded-2xl border border-gray-200/80 text-center shadow-sm">
+                <span className="block text-3xl md:text-4xl font-bold text-primary mb-1.5 tabular-nums">{s.value}</span>
+                <span className="text-xs font-semibold uppercase tracking-wider text-mutedText">{s.label}</span>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* The Academic Universe - Institutional Cards with Offset Shadow */}
-      <section className="py-24 bg-[#F2E6EC]/30 relative overflow-hidden">
-        <div className="container mx-auto px-6 relative z-10">
-          <div className="text-center mb-20">
-            <h2 className="text-4xl md:text-5xl font-serif font-bold text-primary mb-4">The Academic Universe</h2>
-            <div className="w-20 h-1.5 bg-secondary mx-auto mb-6 rounded-full" />
-            <p className="text-gray-500 font-bold uppercase tracking-widest text-xs">Explore our 11 Specialized Premier Institutions</p>
+      {/* The Academic Universe */}
+      <section className="py-14 md:py-20 bg-surfaceWarm border-b border-gray-100">
+        <div className="container mx-auto px-6">
+          <div className="text-center max-w-2xl mx-auto mb-12">
+            <p className="text-[#A35400] font-semibold uppercase tracking-widest text-xs mb-2">11 Specialized Institutions</p>
+            <h2 className="text-3xl md:text-4xl font-serif font-bold text-primary mb-3">The Academic Universe</h2>
+            <p className="text-mutedText text-base">Explore each institution within Karnataka College Group of Institutions.</p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-16">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {INSTITUTIONS.map((inst) => (
-              <div key={inst.id} className="relative group h-full">
-                {/* Background offset layer */}
-                <div className="absolute inset-0 bg-primary translate-x-3 translate-y-3 rounded-[2.5rem] transition-transform duration-500 group-hover:translate-x-1 group-hover:translate-y-1" />
-
-                {/* Main Card layer */}
-                <Link
-                  to={`/institution/${inst.id}`}
-                  className="relative h-full bg-white p-8 md:p-10 rounded-[2.5rem] border border-gray-100 shadow-sm flex flex-col justify-between transition-colors group-hover:border-primary/20"
-                >
-                  <div>
-                    <div className="flex justify-between items-start mb-8">
-                      <div className="w-14 h-14 bg-primary/5 rounded-2xl flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all duration-500">
-                        {inst.category === 'Higher Education' ? <GraduationCap className="w-7 h-7" /> : <School className="w-7 h-7" />}
-                      </div>
-                      <span className="text-[10px] font-black uppercase tracking-[0.15em] text-gray-400 bg-gray-50 px-4 py-2 rounded-full border border-gray-100">
-                        {inst.category}
-                      </span>
+              <Link
+                key={inst.id}
+                to={`/institution/${inst.id}`}
+                className="group bg-white p-6 md:p-7 rounded-2xl border border-gray-200/80 shadow-sm hover:shadow-md hover:border-primary/25 flex flex-col justify-between transition-all"
+              >
+                <div>
+                  <div className="flex justify-between items-start mb-5">
+                    <div className="w-11 h-11 bg-primary/5 rounded-xl flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+                      {inst.category === 'Higher Education' ? <GraduationCap className="w-5 h-5" /> : <School className="w-5 h-5" />}
                     </div>
-                    <h4 className="text-2xl font-serif font-bold leading-tight mb-5 text-primary group-hover:text-secondary transition-colors duration-300">
-                      {inst.name}
-                    </h4>
-                    <p className="text-sm text-gray-500 font-medium leading-relaxed line-clamp-3 mb-8">
-                      {inst.tagline}
-                    </p>
-                  </div>
-
-                  <div className="flex items-center justify-between pt-6 border-t border-gray-50 mt-auto">
-                    <span className="text-[10px] font-black uppercase tracking-widest text-primary flex items-center gap-2">
-                      Explore Details <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
+                    <span className="text-[11px] font-semibold uppercase tracking-wider text-mutedText bg-surface px-3 py-1 rounded-md border border-gray-200/80">
+                      {inst.category}
                     </span>
-                    <div className="w-8 h-8 rounded-full bg-secondary/10 flex items-center justify-center text-secondary group-hover:bg-secondary group-hover:text-white transition-all duration-500">
-                      <ArrowUpRight className="w-4 h-4" />
-                    </div>
                   </div>
-                </Link>
-              </div>
+                  <h4 className="text-xl font-serif font-bold leading-snug mb-2 text-primary group-hover:text-secondary transition-colors">
+                    {inst.name}
+                  </h4>
+                  <p className="text-sm text-mutedText leading-relaxed line-clamp-3 mb-6">
+                    {inst.tagline}
+                  </p>
+                </div>
+
+                <div className="flex items-center justify-between pt-4 border-t border-gray-100 mt-auto">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-primary flex items-center gap-1.5">
+                    Explore Details <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+                  </span>
+                  <div className="w-8 h-8 rounded-lg bg-secondary/10 flex items-center justify-center text-secondary group-hover:bg-secondary group-hover:text-white transition-colors">
+                    <ArrowUpRight className="w-4 h-4" />
+                  </div>
+                </div>
+              </Link>
             ))}
           </div>
         </div>
       </section>
 
       {/* Leadership Snapshot */}
-      <section className="py-24 bg-white overflow-hidden">
+      <section className="py-14 md:py-20 bg-white">
         <div className="container mx-auto px-6">
-          <div className="flex flex-col lg:flex-row gap-20 items-center">
-            <div className="lg:w-1/2 space-y-8">
-              <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary/5 rounded-full text-primary font-bold text-xs uppercase tracking-widest">
-                <Globe className="w-4 h-4 text-secondary" /> About Our Chairman
+          <div className="flex flex-col lg:flex-row gap-12 lg:gap-16 items-center">
+            <div className="lg:w-1/2 space-y-6">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-primary/5 rounded-lg text-primary font-semibold text-xs uppercase tracking-wider">
+                <UserCheck className="w-3.5 h-3.5 text-secondary" /> Chairman’s Message
               </div>
-              <h2 className="text-4xl md:text-5xl font-serif font-bold text-primary leading-tight"> Empowering Minds, Shaping Futures</h2>
-              <div className="prose prose-lg text-black font-bold leading-relaxed space-y-6">
+              <h2 className="text-3xl md:text-4xl font-serif font-bold text-primary leading-tight">Empowering Minds, Shaping Futures</h2>
+              <div className="text-customText leading-relaxed space-y-4 text-base">
                 <p>
                   "Education is not just about earning degrees; it is about character building and preparing for the challenges of life. At Karnataka College Group, we provide an environment where students are encouraged to think independently and innovate."
                 </p>
-                <p>
-                  "Our legacy of 30 years is a testament to the trust of thousands of parents. We remain committed to providing world-class infrastructure and pedagogical support to our students."
+                <p className="text-mutedText">
+                  "Our legacy of nearly three decades is a testament to the trust of thousands of parents. We remain committed to providing strong infrastructure and pedagogical support to our students."
                 </p>
               </div>
-              <div className="pt-8 border-t border-gray-100">
-                <h4 className="text-2xl font-bold text-primary">Prof. Basavaraj Ramanal</h4>
-                <p className="text-xs font-black uppercase text-secondary tracking-[0.3em] mt-2">Chairman & Managing Trustee</p>
-                <div className="mt-8">
-                  <Link to="/about/chairman-message" className="bg-primary text-white px-8 py-3 rounded-lg font-bold text-xs uppercase tracking-widest hover:bg-secondary transition-all shadow-lg shadow-primary/20">Read Full Address</Link>
+              <div className="pt-5 border-t border-gray-200">
+                <h4 className="text-xl font-bold text-primary">Prof. Basavaraj Ramanal</h4>
+                <p className="text-xs font-semibold uppercase text-[#A35400] tracking-widest mt-1">Chairman &amp; Managing Trustee</p>
+                <div className="mt-5">
+                  <Link to="/about/chairman-message" className="inline-block bg-primary text-white px-6 py-2.5 rounded-lg font-semibold text-xs uppercase tracking-wider hover:bg-secondary transition-colors">Read Full Address</Link>
                 </div>
               </div>
             </div>
-            <div className="lg:w-1/2 relative">
-              <div className="aspect-[3/4] rounded-3xl overflow-hidden shadow-2xl relative z-10">
-                <img src="/assets/images/opt/chairman-dml3ot.webp" className="w-full h-full object-cover object-top transform hover:scale-105 transition-transform duration-1000" alt="Chairman Prof. Basavaraj Ramanal" />
+            <div className="lg:w-1/2">
+              <div className="aspect-[3/4] max-w-md mx-auto rounded-2xl overflow-hidden shadow-lg border border-gray-200/80">
+                <img src="/assets/images/opt/chairman-dml3ot.webp" className="w-full h-full object-cover object-top" alt="Chairman Prof. Basavaraj Ramanal" />
               </div>
-              <div className="absolute -bottom-10 -right-10 w-64 h-64 bg-secondary/10 rounded-full blur-3xl z-0" />
-              <div className="absolute -top-10 -left-10 w-64 h-64 bg-primary/10 rounded-full blur-3xl z-0" />
             </div>
           </div>
         </div>
       </section>
 
       {/* Final CTA */}
-      <section className="py-24 bg-white">
+      <section className="py-14 md:py-16 bg-surface border-t border-gray-100">
         <div className="container mx-auto px-6 text-center">
-          <div className="max-w-4xl mx-auto space-y-10">
-            <h2 className="text-4xl md:text-5xl font-serif font-bold text-primary">Begin Your Journey Today</h2>
-            <p className="text-lg text-customText font-light">Join the ranks of thousands of successful professionals globally. Admissions are open for the academic year 2026.</p>
-            <div className="flex flex-col sm:flex-row justify-center gap-4 pt-4">
-              <Link to="/admissions/enquiry" className="bg-secondary text-white px-10 py-4 rounded-xl font-bold text-sm hover:bg-primary transition-all shadow-2xl shadow-secondary/30 uppercase tracking-widest transform hover:-translate-y-1">Apply for Admission</Link>
-              <Link to="/contact" className="border-2 border-primary text-primary px-10 py-4 rounded-xl font-bold text-sm hover:bg-primary/5 transition-all uppercase tracking-widest">Connect Support</Link>
+          <div className="max-w-2xl mx-auto space-y-5">
+            <h2 className="text-3xl md:text-4xl font-serif font-bold text-primary">Begin Your Journey Today</h2>
+            <p className="text-base text-mutedText">Join thousands of successful graduates worldwide. Admissions are open for the {ACADEMIC_YEAR} academic year.</p>
+            <div className="flex flex-col sm:flex-row justify-center gap-3 pt-2">
+              <Link to="/admissions/enquiry" className="bg-secondary text-white px-8 py-3 rounded-lg font-semibold text-sm hover:bg-primary transition-colors uppercase tracking-wider">Apply for Admission</Link>
+              <Link to="/contact" className="border border-primary text-primary px-8 py-3 rounded-lg font-semibold text-sm hover:bg-primary/5 transition-colors uppercase tracking-wider">Connect Support</Link>
             </div>
           </div>
         </div>

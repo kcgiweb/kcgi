@@ -20,7 +20,7 @@ export const AboutSocial: React.FC = () => (
             ))}
           </ul>
         </div>
-        <div className="aspect-video rounded-[3rem] overflow-hidden shadow-2xl">
+        <div className="aspect-video rounded-2xl overflow-hidden shadow-2xl">
           <img src="/assets/images/opt/medical-facilities.webp" loading="lazy" className="w-full h-full object-cover" alt="Medical facilities at the KCGI campus, Yelahanka" />
         </div>
       </div>

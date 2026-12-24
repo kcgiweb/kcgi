@@ -5,7 +5,7 @@ import { Target, CheckCircle2, Sparkles } from 'lucide-react';
 export const AboutVision: React.FC = () => (
   <AboutLayout title="Vision & Mission" subtitle="Strategic roadmap for institutional excellence." icon={Target}>
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-      <div className="bg-primary p-12 rounded-[3rem] text-white shadow-xl relative overflow-hidden flex flex-col justify-center">
+      <div className="bg-primary p-12 rounded-2xl text-white shadow-xl relative overflow-hidden flex flex-col justify-center">
         <Target className="absolute top-0 right-0 w-64 h-64 text-white/5 -translate-y-10 translate-x-10" />
         <h3 className="text-3xl font-serif font-bold mb-8 text-secondary relative z-10">Our Vision</h3>
         <div className="space-y-6 relative z-10">
@@ -23,7 +23,7 @@ export const AboutVision: React.FC = () => (
             </div>
         </div>
       </div>
-      <div className="bg-gray-50 p-12 rounded-[3rem] border border-gray-100">
+      <div className="bg-gray-50 p-12 rounded-2xl border border-gray-100">
         <h3 className="text-3xl font-serif font-bold mb-8 text-primary">Our Mission</h3>
         <ul className="space-y-6">
           {[

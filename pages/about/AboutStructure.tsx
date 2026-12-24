@@ -5,7 +5,7 @@ import { Network } from 'lucide-react';
 
 export const AboutStructure: React.FC = () => (
   <AboutLayout title="Organizational Structure" subtitle="A streamlined hierarchy for institutional efficiency." icon={Network}>
-    <div className="bg-gray-50 p-12 rounded-[3rem] border border-gray-100">
+    <div className="bg-gray-50 p-12 rounded-2xl border border-gray-100">
       <div className="max-w-3xl mx-auto space-y-12">
         <div className="bg-primary text-white p-8 rounded-3xl text-center font-bold text-2xl shadow-lg border-b-4 border-accent1">Board of Trustees</div>
         <div className="flex justify-center"><div className="w-1 h-12 bg-primary/20" /></div>

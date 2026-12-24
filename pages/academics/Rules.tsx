@@ -11,7 +11,7 @@ export const Rules: React.FC = () => (
   >
     <div className="space-y-16">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-        <div className="space-y-8 p-10 bg-red-50 rounded-[3rem] border border-red-100">
+        <div className="space-y-8 p-10 bg-red-50 rounded-2xl border border-red-100">
            <div className="w-14 h-14 bg-red-100 rounded-2xl flex items-center justify-center text-red-600 mb-6"><Clock className="w-7 h-7" /></div>
            <h3 className="text-2xl font-bold text-primary">Attendance Policy</h3>
            <p className="text-sm text-red-700/70 font-medium leading-relaxed">Regular attendance is crucial for academic success and is a mandatory requirement for appearing in final examinations.</p>
@@ -29,7 +29,7 @@ export const Rules: React.FC = () => (
            </ul>
         </div>
 
-        <div className="space-y-8 p-10 bg-blue-50 rounded-[3rem] border border-blue-100">
+        <div className="space-y-8 p-10 bg-blue-50 rounded-2xl border border-blue-100">
            <div className="w-14 h-14 bg-blue-100 rounded-2xl flex items-center justify-center text-blue-600 mb-6"><UserCheck className="w-7 h-7" /></div>
            <h3 className="text-2xl font-bold text-primary">Code of Conduct</h3>
            <p className="text-sm text-blue-700/70 font-medium leading-relaxed">Students are expected to maintain professional behavior and uphold the institutional values at all times.</p>
@@ -48,7 +48,7 @@ export const Rules: React.FC = () => (
         </div>
       </div>
 
-      <div className="bg-gray-50 p-12 rounded-[4rem] border border-gray-100">
+      <div className="bg-gray-50 p-12 rounded-2xl border border-gray-100">
          <h3 className="text-2xl font-serif font-bold text-primary mb-8">Additional Policies</h3>
          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
             {[

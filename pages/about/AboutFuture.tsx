@@ -5,7 +5,7 @@ import { TrendingUp, Rocket, Globe, Zap } from 'lucide-react';
 
 export const AboutFuture: React.FC = () => (
   <AboutLayout title="Future Vision 2030" subtitle="Strategic roadmap for the next decade of excellence." icon={TrendingUp}>
-    <div className="bg-primary p-12 md:p-20 rounded-[4rem] text-white relative overflow-hidden">
+    <div className="bg-primary p-12 md:p-20 rounded-2xl text-white relative overflow-hidden">
       <Rocket className="absolute bottom-0 right-0 w-96 h-96 text-white/5 translate-y-20 translate-x-20" />
       <div className="max-w-2xl space-y-12 relative z-10">
         <h3 className="text-3xl font-serif font-bold text-secondary">A Global Academic Hub</h3>

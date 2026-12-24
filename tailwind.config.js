@@ -19,7 +19,10 @@ export default {
         accent1: '#8A1A72',
         accent2: '#C63A87',
         customBg: '#FFFFFF',
-        customText: '#000000',
+        customText: '#1F2937',
+        mutedText: '#4B5563',
+        surface: '#F9FAFB',
+        surfaceWarm: '#FAF7F8',
       },
       fontFamily: {
         serif: ['Playfair Display', 'serif'],

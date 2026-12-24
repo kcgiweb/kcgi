@@ -12,6 +12,7 @@ import {
   Tooltip, ResponsiveContainer, PieChart, Pie, Cell 
 } from 'recharts';
 import { supabase } from '../../lib/supabase';
+import { ACADEMIC_YEAR_SHORT } from '../../constants';
 
 interface Application {
   id: string;
@@ -452,7 +453,7 @@ const AdminDashboard: React.FC = () => {
                         <div className="px-3 py-1 bg-secondary/10 text-primary inline-block rounded-lg text-[10px] font-black uppercase tracking-wider mb-1">
                           {app.applied_course}
                         </div>
-                        <div className="text-[10px] text-neutralText/30 opacity-30 font-bold uppercase tracking-widest block">Batch 2026-27</div>
+                        <div className="text-[10px] text-neutralText/30 opacity-30 font-bold uppercase tracking-widest block">Batch {ACADEMIC_YEAR_SHORT}</div>
                       </td>
                       <td className="px-8 py-6">
                         <div className="flex items-center gap-2">

@@ -67,10 +67,10 @@ export const Header: React.FC = () => {
 
   const getHeaderClasses = () => {
     if (isHome) {
-      if (isScrolled) return 'bg-white shadow-lg text-customText border-b border-gray-100';
-      return 'bg-black/60 backdrop-blur-md text-white';
+      if (isScrolled) return 'bg-white/95 backdrop-blur-md shadow-sm text-customText border-b border-gray-200/80';
+      return 'bg-black/50 backdrop-blur-md text-white border-b border-white/10';
     }
-    return 'bg-white shadow-md text-customText border-b border-gray-100';
+    return 'bg-white/95 backdrop-blur-md shadow-sm text-customText border-b border-gray-200/80';
   };
 
   const aboutMegaMenu = {
@@ -169,70 +169,70 @@ export const Header: React.FC = () => {
 
     return (
       <div 
-        className={`absolute top-full left-0 right-0 w-full z-50 pointer-events-none transition-all duration-300 ${activeMenu === nav.title ? 'opacity-100 visible translate-y-0' : 'opacity-0 invisible translate-y-4'}`}
+        className={`absolute top-full left-0 right-0 w-full z-50 pointer-events-none transition-all duration-200 ${activeMenu === nav.title ? 'opacity-100 visible translate-y-0' : 'opacity-0 invisible translate-y-2'}`}
         onMouseEnter={() => setActiveMenu(nav.title)}
         onMouseLeave={() => setActiveMenu(null)}
       >
         <div className="container mx-auto px-4 pointer-events-auto">
-          <div className={`bg-white text-customText shadow-2xl rounded-b-3xl border-t-4 ${borderColor} overflow-hidden max-w-6xl mx-auto`}>
+          <div className={`bg-white text-customText shadow-xl rounded-b-2xl border border-t-2 border-gray-100 ${borderColor} overflow-hidden max-w-6xl mx-auto`}>
             {nav.type === 'institutions' ? (
-              <div className="grid grid-cols-3 p-8 md:p-10 gap-10">
+              <div className="grid grid-cols-3 p-6 md:p-8 gap-8">
                 <div>
-                  <h4 className="text-primary font-black uppercase text-xs tracking-widest mb-6 border-b border-gray-100 pb-3 flex items-center gap-2">
-                    <Briefcase className="w-3 h-3 text-secondary"/> Professional
+                  <h4 className="text-primary font-semibold uppercase text-xs tracking-wider mb-4 border-b border-gray-100 pb-2.5 flex items-center gap-2">
+                    <Briefcase className="w-3.5 h-3.5 text-secondary"/> Professional
                   </h4>
-                  <div className="space-y-2">
+                  <div className="space-y-1">
                     {instMegaMenu.professional.map(item => (
-                      <Link key={item.id} to={`/institution/${item.id}`} className="flex gap-4 group/sub hover:bg-primary/5 p-3 rounded-xl transition-all">
-                        <item.icon className="w-5 h-5 text-primary shrink-0 mt-0.5 group-hover/sub:scale-110 transition-transform" />
-                        <div><span className="block font-bold text-sm group-hover/sub:text-primary">{item.label}</span><span className="text-xs text-gray-400 font-medium">{item.desc}</span></div>
+                      <Link key={item.id} to={`/institution/${item.id}`} className="flex gap-3.5 group/sub hover:bg-primary/5 p-2.5 rounded-lg transition-colors">
+                        <item.icon className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+                        <div><span className="block font-semibold text-sm text-gray-900 group-hover/sub:text-primary">{item.label}</span><span className="text-xs text-gray-600">{item.desc}</span></div>
                       </Link>
                     ))}
                   </div>
                 </div>
                 <div>
-                  <h4 className="text-secondary font-black uppercase text-xs tracking-widest mb-6 border-b border-gray-100 pb-3 flex items-center gap-2">
-                    <Stethoscope className="w-3 h-3 text-primary"/> Healthcare
+                  <h4 className="text-primary font-semibold uppercase text-xs tracking-wider mb-4 border-b border-gray-100 pb-2.5 flex items-center gap-2">
+                    <Stethoscope className="w-3.5 h-3.5 text-secondary"/> Healthcare
                   </h4>
-                  <div className="space-y-2">
+                  <div className="space-y-1">
                     {instMegaMenu.healthcare.map(item => (
-                      <Link key={item.id} to={`/institution/${item.id}`} className="flex gap-4 group/sub hover:bg-secondary/5 p-3 rounded-xl transition-all">
-                        <item.icon className="w-5 h-5 text-secondary shrink-0 mt-0.5 group-hover/sub:scale-110 transition-transform" />
-                        <div><span className="block font-bold text-sm group-hover/sub:text-secondary">{item.label}</span><span className="text-xs text-gray-400 font-medium">{item.desc}</span></div>
+                      <Link key={item.id} to={`/institution/${item.id}`} className="flex gap-3.5 group/sub hover:bg-primary/5 p-2.5 rounded-lg transition-colors">
+                        <item.icon className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+                        <div><span className="block font-semibold text-sm text-gray-900 group-hover/sub:text-primary">{item.label}</span><span className="text-xs text-gray-600">{item.desc}</span></div>
                       </Link>
                     ))}
                   </div>
                 </div>
                 <div>
-                  <h4 className="text-accent1 font-black uppercase text-xs tracking-widest mb-6 border-b border-gray-100 pb-3 flex items-center gap-2">
-                    <Layers className="w-3 h-3 text-accent1"/> Foundation & Schools
+                  <h4 className="text-primary font-semibold uppercase text-xs tracking-wider mb-4 border-b border-gray-100 pb-2.5 flex items-center gap-2">
+                    <Layers className="w-3.5 h-3.5 text-secondary"/> Foundation & Schools
                   </h4>
-                  <div className="space-y-2">
+                  <div className="space-y-1">
                     {instMegaMenu.foundation.map(item => (
-                      <Link key={item.id} to={`/institution/${item.id}`} className="flex gap-4 group/sub hover:bg-accent1/5 p-3 rounded-xl transition-all">
-                        <item.icon className="w-5 h-5 text-accent1 shrink-0 mt-0.5 group-hover/sub:scale-110 transition-transform" />
-                        <div><span className="block font-bold text-sm group-hover/sub:text-accent1">{item.label}</span><span className="text-xs text-gray-400 font-medium">{item.desc}</span></div>
+                      <Link key={item.id} to={`/institution/${item.id}`} className="flex gap-3.5 group/sub hover:bg-primary/5 p-2.5 rounded-lg transition-colors">
+                        <item.icon className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+                        <div><span className="block font-semibold text-sm text-gray-900 group-hover/sub:text-primary">{item.label}</span><span className="text-xs text-gray-600">{item.desc}</span></div>
                       </Link>
                     ))}
                   </div>
                 </div>
               </div>
             ) : (
-              <div className="grid grid-cols-3 p-8 md:p-10 gap-10">
+              <div className="grid grid-cols-3 p-6 md:p-8 gap-8">
                 {sections.map((sectionKey) => (
                   <div key={sectionKey}>
-                    <h4 className="text-primary font-black uppercase text-xs tracking-widest mb-6 border-b border-gray-100 pb-3">
+                    <h4 className="text-primary font-semibold uppercase text-xs tracking-wider mb-4 border-b border-gray-100 pb-2.5">
                       {sectionKey.replace(/([A-Z])/g, ' $1').trim()}
                     </h4>
-                    <div className="space-y-2">
+                    <div className="space-y-1">
                       {menuData[sectionKey].map((item: any, i: number) => (
-                        <Link key={i} to={item.path} className="flex gap-4 group/sub hover:bg-gray-50 p-3 rounded-xl transition-all">
-                          <div className="w-10 h-10 bg-primary/5 rounded-xl flex items-center justify-center text-primary group-hover/sub:bg-primary group-hover/sub:text-white transition-all shrink-0">
-                            <item.icon className="w-5 h-5" />
+                        <Link key={i} to={item.path} className="flex gap-3.5 group/sub hover:bg-gray-50 p-2.5 rounded-lg transition-colors">
+                          <div className="w-9 h-9 bg-primary/5 rounded-lg flex items-center justify-center text-primary group-hover/sub:bg-primary group-hover/sub:text-white transition-colors shrink-0">
+                            <item.icon className="w-4 h-4" />
                           </div>
                           <div>
-                            <span className="block font-bold text-sm group-hover/sub:text-primary leading-tight">{item.label}</span>
-                            <span className="text-xs text-gray-400 font-medium mt-1 block">{item.desc}</span>
+                            <span className="block font-semibold text-sm text-gray-900 group-hover/sub:text-primary leading-tight">{item.label}</span>
+                            <span className="text-xs text-gray-600 mt-0.5 block">{item.desc}</span>
                           </div>
                         </Link>
                       ))}
@@ -249,7 +249,7 @@ export const Header: React.FC = () => {
 
   return (
     <header className={`fixed top-0 left-0 w-full z-[100] header-transition ${getHeaderClasses()}`}>
-      <div className="container mx-auto px-4 md:px-6 h-16 md:h-24 flex items-center justify-between relative">
+      <div className="container mx-auto px-4 md:px-6 h-16 md:h-20 flex items-center justify-between relative">
         <Link to="/" className="flex items-center relative z-[110]">
           <img 
             src="/assets/images/logo-480.webp"
@@ -257,12 +257,12 @@ export const Header: React.FC = () => {
             width={480}
             height={127}
             fetchPriority="high"
-            className={`h-10 md:h-14 lg:h-16 w-auto transition-all drop-shadow-md`}
+            className="h-10 md:h-12 w-auto transition-all"
           />
         </Link>
 
         {/* Desktop Nav */}
-        <nav className="hidden lg:flex items-center space-x-0.5 xl:space-x-1.5 h-full">
+        <nav aria-label="Primary navigation" className="hidden lg:flex items-center space-x-1 xl:space-x-2 h-full">
           {navConfig.map((nav, idx) => (
             <div 
               key={idx} 
@@ -270,13 +270,17 @@ export const Header: React.FC = () => {
               onMouseEnter={() => setActiveMenu(nav.title)}
               onMouseLeave={() => setActiveMenu(null)}
             >
-              <div className="px-2 xl:px-3">
+              <div className="px-2 xl:px-2.5">
                 {nav.mega ? (
-                  <button className={`py-2 font-bold text-[11px] xl:text-xs uppercase tracking-wider transition-all flex items-center gap-1 whitespace-nowrap border-b-2 ${activeMenu === nav.title || location.pathname.startsWith(nav.path) ? 'border-secondary text-secondary' : 'border-transparent hover:text-secondary'}`}>
-                    {nav.title} <ChevronDown className={`w-3 h-3 transition-transform ${activeMenu === nav.title ? 'rotate-180' : ''}`} />
+                  <button
+                    type="button"
+                    aria-expanded={activeMenu === nav.title}
+                    className={`py-2 font-semibold text-xs uppercase tracking-wider transition-colors flex items-center gap-1 whitespace-nowrap border-b-2 ${activeMenu === nav.title || location.pathname.startsWith(nav.path) ? 'border-secondary text-secondary' : 'border-transparent hover:text-secondary'}`}
+                  >
+                    {nav.title} <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${activeMenu === nav.title ? 'rotate-180' : ''}`} />
                   </button>
                 ) : (
-                  <Link to={nav.path} className={`py-2 font-bold text-[11px] xl:text-xs uppercase tracking-wider transition-all whitespace-nowrap border-b-2 ${location.pathname === nav.path ? 'border-secondary text-secondary' : 'border-transparent hover:text-secondary'}`}>
+                  <Link to={nav.path} className={`py-2 font-semibold text-xs uppercase tracking-wider transition-colors whitespace-nowrap border-b-2 ${location.pathname === nav.path ? 'border-secondary text-secondary' : 'border-transparent hover:text-secondary'}`}>
                     {nav.title}
                   </Link>
                 )}
@@ -284,12 +288,12 @@ export const Header: React.FC = () => {
               {nav.mega && renderMegaMenu(nav)}
             </div>
           ))}
-          <div className="pl-4 xl:pl-6 h-full flex items-center">
+          <div className="pl-3 xl:pl-5 h-full flex items-center">
             <a 
               href="https://admissions.kcgiedu.org/" 
               target="_blank" 
               rel="noopener noreferrer" 
-              className="bg-secondary text-white px-5 py-2.5 rounded-full font-bold text-[11px] xl:text-xs uppercase tracking-wider hover:bg-primary transition-colors shadow-lg shadow-secondary/20"
+              className="bg-secondary text-white px-5 py-2.5 rounded-lg font-semibold text-xs uppercase tracking-wider hover:bg-primary hover:text-white transition-colors shadow-sm"
             >
               Apply Now
             </a>
@@ -309,56 +313,64 @@ export const Header: React.FC = () => {
       />
 
       {/* Mobile Menu Panel */}
-      <div className={`lg:hidden fixed top-0 right-0 w-[85%] max-w-sm h-full bg-white z-[120] shadow-2xl transition-transform duration-500 ease-in-out ${isMobileMenuOpen ? 'translate-x-0' : 'translate-x-full'}`}>
+      <div className={`lg:hidden fixed top-0 right-0 w-[85%] max-w-sm h-full bg-white z-[120] shadow-2xl transition-transform duration-300 ease-out ${isMobileMenuOpen ? 'translate-x-0' : 'translate-x-full'}`}>
         <div className="flex flex-col h-full">
-          <div className="p-6 border-b border-gray-100 flex items-center justify-between">
-            <span className="font-bold text-primary text-sm uppercase tracking-widest">Navigation</span>
-            <button onClick={() => setIsMobileMenuOpen(false)} aria-label="Close menu"><X className="w-5 h-5 text-gray-500"/></button>
+          <div className="px-6 py-4 border-b border-gray-100 flex items-center justify-between">
+            <span className="font-semibold text-primary text-xs uppercase tracking-widest">Navigation</span>
+            <button onClick={() => setIsMobileMenuOpen(false)} aria-label="Close menu" className="p-1.5 rounded-lg hover:bg-gray-100"><X className="w-5 h-5 text-gray-600"/></button>
           </div>
           
-          <div className="flex-grow overflow-y-auto px-4 py-6 custom-scrollbar">
-            <nav className="space-y-2">
+          <div className="flex-grow overflow-y-auto px-5 py-4 custom-scrollbar">
+            <nav aria-label="Mobile navigation" className="space-y-1">
               {navConfig.map((nav, i) => (
-                <div key={i} className="border-b border-gray-50 last:border-0 pb-2">
+                <div key={i} className="border-b border-gray-100 last:border-0 pb-1">
                   {nav.mega ? (
                     <div>
                       <button 
+                        type="button"
                         onClick={() => setMobileExpanded(mobileExpanded === nav.title ? null : nav.title)}
-                        className="w-full flex items-center justify-between py-3 text-sm font-bold text-primary uppercase tracking-wider"
+                        className="w-full flex items-center justify-between py-3 text-sm font-semibold text-primary uppercase tracking-wider"
                       >
                         {nav.title}
-                        <ChevronRight className={`w-4 h-4 transition-transform ${mobileExpanded === nav.title ? 'rotate-90' : ''}`} />
+                        <ChevronRight className={`w-4 h-4 transition-transform duration-200 ${mobileExpanded === nav.title ? 'rotate-90' : ''}`} />
                       </button>
-                      <div className={`overflow-hidden transition-all duration-300 ${mobileExpanded === nav.title ? 'max-h-[1500px] opacity-100' : 'max-h-0 opacity-0'}`}>
-                        <div className="pl-4 py-2 space-y-3">
-                          {nav.type === 'institutions' ? (
-                            <div className="space-y-3">
-                              {[...instMegaMenu.professional, ...instMegaMenu.healthcare, ...instMegaMenu.foundation].map((inst) => (
-                                <Link key={inst.id} to={`/institution/${inst.id}`} className="block text-xs text-gray-500 font-medium">{inst.label}</Link>
-                              ))}
-                            </div>
-                          ) : (
-                            <div className="space-y-3">
-                              {nav.type === 'about' && aboutMegaMenu.identity.map((m, si) => <Link key={si} to={m.path} className="block text-xs text-gray-500 font-medium">{m.label}</Link>)}
-                              {nav.type === 'academics' && academicsMegaMenu.streams.map((m, si) => <Link key={si} to={m.path} className="block text-xs text-gray-500 font-medium">{m.label}</Link>)}
-                              {nav.type === 'admissions' && admissionsMegaMenu.guidelines.map((m, si) => <Link key={si} to={m.path} className="block text-xs text-gray-500 font-medium">{m.label}</Link>)}
-                            </div>
+                      <div className={`overflow-hidden transition-all duration-200 ${mobileExpanded === nav.title ? 'max-h-[1500px] opacity-100' : 'max-h-0 opacity-0'}`}>
+                        <div className="pl-3 pb-3 space-y-2">
+                          {nav.type === 'institutions' && (
+                            [...instMegaMenu.professional, ...instMegaMenu.healthcare, ...instMegaMenu.foundation].map((inst) => (
+                              <Link key={inst.id} to={`/institution/${inst.id}`} className="block py-1 text-sm text-gray-600 hover:text-primary font-medium">{inst.label}</Link>
+                            ))
+                          )}
+                          {nav.type === 'about' && (
+                            [...aboutMegaMenu.identity, ...aboutMegaMenu.leadership, ...aboutMegaMenu.impact].map((m, si) => (
+                              <Link key={si} to={m.path} className="block py-1 text-sm text-gray-600 hover:text-primary font-medium">{m.label}</Link>
+                            ))
+                          )}
+                          {nav.type === 'academics' && (
+                            [...academicsMegaMenu.streams, ...academicsMegaMenu.excellence, ...academicsMegaMenu.innovation].map((m, si) => (
+                              <Link key={si} to={m.path} className="block py-1 text-sm text-gray-600 hover:text-primary font-medium">{m.label}</Link>
+                            ))
+                          )}
+                          {nav.type === 'admissions' && (
+                            [...admissionsMegaMenu.guidelines, ...admissionsMegaMenu.enrollment, ...admissionsMegaMenu.scholarships].map((m, si) => (
+                              <Link key={si} to={m.path} className="block py-1 text-sm text-gray-600 hover:text-primary font-medium">{m.label}</Link>
+                            ))
                           )}
                         </div>
                       </div>
                     </div>
                   ) : (
-                    <Link to={nav.path} className="block py-3 text-sm font-bold text-primary uppercase tracking-wider">{nav.title}</Link>
+                    <Link to={nav.path} className="block py-3 text-sm font-semibold text-primary uppercase tracking-wider">{nav.title}</Link>
                   )}
                 </div>
               ))}
-              <div className="pt-4 border-t border-gray-50 mt-2">
+              <div className="pt-4 mt-2">
                 <a 
                   onClick={() => setIsMobileMenuOpen(false)} 
                   href="https://admissions.kcgiedu.org/" 
                   target="_blank" 
                   rel="noopener noreferrer" 
-                  className="block w-full text-center bg-secondary text-white py-3.5 rounded-xl font-bold text-sm uppercase tracking-wider hover:bg-primary transition-colors shadow-lg shadow-secondary/20"
+                  className="block w-full text-center bg-secondary text-white py-3 rounded-lg font-semibold text-sm uppercase tracking-wider hover:bg-primary hover:text-white transition-colors"
                 >
                   Apply Now
                 </a>

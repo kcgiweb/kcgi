@@ -25,7 +25,7 @@ export const DiplomaPU: React.FC = () => (
           </div>
           <Link to="/institution/pre-university" className="inline-block bg-primary text-white px-8 py-3 rounded-xl font-bold text-xs uppercase tracking-widest hover:bg-secondary transition-all shadow-lg">Explore PU College</Link>
         </div>
-        <div className="aspect-[4/3] rounded-[3rem] overflow-hidden shadow-2xl border-8 border-gray-50">
+        <div className="aspect-[4/3] rounded-2xl overflow-hidden shadow-2xl border-8 border-gray-50">
            <img src="/assets/images/opt/karnataka-composite-p-u-college.webp" className="w-full h-full object-cover" alt="PU Students" />
         </div>
       </div>
@@ -33,13 +33,13 @@ export const DiplomaPU: React.FC = () => (
       <div className="pt-16 border-t border-gray-100">
         <h2 className="text-3xl font-serif font-bold text-primary mb-12">Professional Diploma Courses</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <div className="bg-gray-50 p-10 rounded-[2.5rem] border border-gray-100">
+          <div className="bg-gray-50 p-10 rounded-2xl border border-gray-100">
             <h4 className="text-xl font-bold text-primary mb-2">GNM (Nursing)</h4>
             <p className="text-[10px] font-black text-secondary uppercase tracking-widest mb-6">Karnataka School of Nursing</p>
             <p className="text-sm text-gray-500 leading-relaxed mb-6">A 3-year diploma focusing on general nursing skills and bedside manners for clinical settings.</p>
             <Link to="/institution/nursing-school" className="text-primary font-bold underline text-xs">Unit Details</Link>
           </div>
-          <div className="bg-gray-50 p-10 rounded-[2.5rem] border border-gray-100">
+          <div className="bg-gray-50 p-10 rounded-2xl border border-gray-100">
             <h4 className="text-xl font-bold text-primary mb-2">D.Pharm (Pharmacy)</h4>
             <p className="text-[10px] font-black text-secondary uppercase tracking-widest mb-6">Karnataka College of Pharmacy</p>
             <p className="text-sm text-gray-500 leading-relaxed mb-6">A 2-year foundational course in pharmaceutical practice and hospital drug store management.</p>

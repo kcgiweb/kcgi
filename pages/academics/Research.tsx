@@ -15,7 +15,7 @@ export const Research: React.FC = () => (
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-        <div className="p-12 bg-white border-2 border-primary/5 rounded-[4rem] shadow-sm hover:shadow-xl transition-all group">
+        <div className="p-12 bg-white border-2 border-primary/5 rounded-2xl shadow-sm hover:shadow-xl transition-all group">
           <div className="w-16 h-16 bg-primary/5 rounded-3xl flex items-center justify-center text-primary mb-8 group-hover:bg-primary group-hover:text-white transition-all">
             <Lightbulb className="w-8 h-8" />
           </div>
@@ -30,7 +30,7 @@ export const Research: React.FC = () => (
           </ul>
         </div>
 
-        <div className="p-12 bg-white border-2 border-primary/5 rounded-[4rem] shadow-sm hover:shadow-xl transition-all group">
+        <div className="p-12 bg-white border-2 border-primary/5 rounded-2xl shadow-sm hover:shadow-xl transition-all group">
           <div className="w-16 h-16 bg-secondary/5 rounded-3xl flex items-center justify-center text-secondary mb-8 group-hover:bg-secondary group-hover:text-white transition-all">
             <Globe className="w-8 h-8" />
           </div>
@@ -49,7 +49,7 @@ export const Research: React.FC = () => (
         </div>
       </div>
 
-      <div className="bg-primary p-12 md:p-20 rounded-[4rem] text-white flex flex-col lg:flex-row items-center gap-12 relative overflow-hidden">
+      <div className="bg-primary p-12 md:p-20 rounded-2xl text-white flex flex-col lg:flex-row items-center gap-12 relative overflow-hidden">
         <div className="lg:w-1/2 relative z-10">
           <h3 className="text-3xl font-serif font-bold text-secondary mb-6">Annual Research Expo</h3>
           <p className="text-lg opacity-80 leading-relaxed mb-8">Every academic year, the group hosts a mega research symposium where students from all 10 institutions present their posters and experimental findings to industry veterans.</p>

@@ -59,7 +59,7 @@ export const UGPrograms: React.FC = () => (
             path: '/institution/allied-health'
           }
         ].map((prog, i) => (
-          <div key={i} className="group relative bg-[#FCFCFD] rounded-[2.5rem] border border-gray-100 p-10 md:p-12 shadow-sm hover:shadow-xl transition-all duration-500 overflow-hidden flex flex-col min-h-[320px]">
+          <div key={i} className="group relative bg-[#FCFCFD] rounded-2xl border border-gray-100 p-10 md:p-12 shadow-sm hover:shadow-xl transition-all duration-500 overflow-hidden flex flex-col min-h-[320px]">
             {/* Decorative Corner Shape from Image */}
             <div className="absolute top-0 right-0 w-24 h-24 bg-[#F1EBED] rounded-bl-[5rem] transition-transform duration-700 group-hover:scale-110 opacity-60" />
             

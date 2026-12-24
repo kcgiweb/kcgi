@@ -1,5 +1,9 @@
 import { Institution, InstitutionCategory } from './types';
 
+export const ACADEMIC_YEAR = '2027–2028';
+export const ACADEMIC_YEAR_SHORT = '2027-28';
+export const ADMISSION_START_YEAR = '2027';
+
 export const INSTITUTIONS: Institution[] = [
   {
     id: 'pharmacy',

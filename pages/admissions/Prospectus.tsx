@@ -1,13 +1,13 @@
 import React from 'react';
 import { AdmissionsLayout } from '../../components/AdmissionsLayout';
 import { BookOpen, Download, FileText } from 'lucide-react';
-import { INSTITUTIONS } from '../../constants';
+import { INSTITUTIONS, ACADEMIC_YEAR } from '../../constants';
 import { Link } from 'react-router-dom';
 
 export const Prospectus: React.FC = () => (
   <AdmissionsLayout 
     title="Digital Prospectus" 
-    subtitle="Request the current course guide and programme information for 2026-27."
+    subtitle={`Request the current course guide and programme information for ${ACADEMIC_YEAR}.`}
     icon={BookOpen}
   >
     <div className="space-y-12">

@@ -15,7 +15,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import type { Plugin, ResolvedConfig } from 'vite';
-import { INSTITUTIONS } from '../constants';
+import { INSTITUTIONS, ACADEMIC_YEAR } from '../constants';
 import {
   SITE_NAME, SITE_URL, ORG, ROUTES, HOME_FAQ, indexablePaths, resolveSeo, sitemapEntry,
   type ResolvedSeo,
@@ -60,7 +60,7 @@ const link = (href: string, text: string) => `<a href="${esc(href)}">${esc(text)
 const siteNav = (): string => {
   const main: [string, string][] = [
     ['/', 'Home'],
-    ['/admissions', 'Admissions 2026-27'],
+    ['/admissions', `Admissions ${ACADEMIC_YEAR}`],
     ['/academics', 'Courses & Academics'],
     ['/admissions/fees', 'Fees Structure'],
     ['/facilities', 'Campus Facilities'],
@@ -98,7 +98,7 @@ const bodyContent = (seo: ResolvedSeo): string => {
       parts.push(`<h2>Why choose ${esc(inst.name)}?</h2><ul>${inst.whyChoose.map(w => `<li>${esc(w)}</li>`).join('')}</ul>`);
     }
     if (inst.admissions) parts.push(`<h2>Admissions</h2><p>${esc(inst.admissions)}</p>`);
-    parts.push(`<p>${link('/admissions', 'Admissions 2026-27')} · ${link('/apply', 'Apply online')}</p>`);
+    parts.push(`<p>${link('/admissions', `Admissions ${ACADEMIC_YEAR}`)} · ${link('/apply', 'Apply online')}</p>`);
   } else if (seo.path === '/' || seo.path === '/academics' || seo.path === '/admissions') {
     parts.push('<h2>Our institutions</h2>', institutionsList());
   }
@@ -141,6 +141,13 @@ const buildSitemap = (paths: string[]) => {
         '  </url>',
       ].filter(Boolean).join('\n');
     });
+  urls.push([
+    '  <url>',
+    `    <loc>${SITE_URL}/admission2027</loc>`,
+    '    <changefreq>weekly</changefreq>',
+    '    <priority>0.9</priority>',
+    '  </url>',
+  ].join('\n'));
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`;
 };
 

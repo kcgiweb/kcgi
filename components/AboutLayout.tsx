@@ -15,35 +15,41 @@ export const AboutLayout: React.FC<AboutLayoutProps> = ({ title, subtitle, icon:
   }, [title]);
 
   return (
-    <div className="pt-24 min-h-screen bg-white">
+    <div className="pt-16 md:pt-20 min-h-screen bg-white">
       {/* Header Banner */}
-      <div className="bg-primary py-24 relative overflow-hidden">
-        <div className="container mx-auto px-6 relative z-10 text-white">
-          <nav className="flex items-center gap-2 text-white/60 text-xs font-bold uppercase tracking-widest mb-6">
+      <div className="bg-primary py-12 md:py-16 border-b border-primary/10">
+        <div className="container mx-auto px-6 text-white">
+          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-white/70 text-xs font-semibold uppercase tracking-wider mb-5">
             <Link to="/" className="hover:text-white transition-colors">Home</Link>
-            <ChevronRight className="w-3 h-3" />
-            <span className="text-secondary">About Us</span>
-            <ChevronRight className="w-3 h-3" />
-            <span className="text-white">{title}</span>
+            <ChevronRight className="w-3.5 h-3.5" />
+            <Link to="/about" className="hover:text-white transition-colors">About Us</Link>
+            <ChevronRight className="w-3.5 h-3.5" />
+            <span className="text-secondary">{title}</span>
           </nav>
-          <div className="flex flex-col md:flex-row items-start md:items-center gap-8">
-            <div className="w-20 h-20 bg-white/10 rounded-[1.5rem] flex items-center justify-center text-secondary border border-white/20">
-              <Icon className="w-10 h-10" />
+          <div className="flex flex-col md:flex-row items-start md:items-center gap-5">
+            <div className="w-12 h-12 md:w-14 md:h-14 bg-white/10 rounded-xl flex items-center justify-center text-secondary border border-white/15 shrink-0">
+              <Icon className="w-6 h-6 md:w-7 md:h-7" />
             </div>
-            <div className="space-y-3">
-              <h1 className="text-4xl md:text-6xl font-serif font-bold leading-tight">{title}</h1>
-              <p className="text-xl text-white/60 font-light max-w-2xl">{subtitle}</p>
+            <div className="space-y-1.5">
+              <h1 className="text-3xl md:text-5xl font-serif font-bold leading-tight">{title}</h1>
+              <p className="text-base md:text-lg text-white/80 max-w-2xl">{subtitle}</p>
             </div>
           </div>
         </div>
-        <div className="absolute right-0 top-0 h-full w-1/3 bg-accent1/10 -skew-x-12 translate-x-20" />
       </div>
 
-      <div className="container mx-auto px-6 py-20">
+      <div className="container mx-auto px-6 py-12 md:py-16">
         <div className="max-w-5xl mx-auto">
-          {/* Page Content - Center Aligned and Immersive */}
           <div className="fade-in-up">
             {children}
+          </div>
+          <div className="mt-14 pt-8 border-t border-gray-200 flex items-center justify-between">
+            <Link
+              to="/about"
+              className="inline-flex items-center gap-2 text-primary font-semibold text-xs uppercase tracking-wider hover:text-secondary transition-colors"
+            >
+              <ChevronRight className="w-4 h-4 rotate-180" /> Back to About KCGI
+            </Link>
           </div>
         </div>
       </div>

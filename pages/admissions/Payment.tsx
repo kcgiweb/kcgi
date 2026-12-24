@@ -11,7 +11,7 @@ export const PaymentOptions: React.FC = () => (
   >
     <div className="space-y-12">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-        <div className="p-10 bg-gray-50 rounded-[3rem] border border-gray-100 space-y-8">
+        <div className="p-10 bg-gray-50 rounded-2xl border border-gray-100 space-y-8">
           <div className="w-14 h-14 bg-white rounded-2xl flex items-center justify-center text-primary shadow-sm"><Landmark className="w-7 h-7" /></div>
           <h3 className="text-2xl font-bold text-primary">Bank Transfer (NEFT/RTGS)</h3>
           <div className="space-y-2 text-sm font-medium text-gray-500">
@@ -23,7 +23,7 @@ export const PaymentOptions: React.FC = () => (
           </div>
         </div>
 
-        <div className="p-10 bg-gray-50 rounded-[3rem] border border-gray-100 space-y-8">
+        <div className="p-10 bg-gray-50 rounded-2xl border border-gray-100 space-y-8">
           <div className="w-14 h-14 bg-white rounded-2xl flex items-center justify-center text-secondary shadow-sm"><ShieldCheck className="w-7 h-7" /></div>
           <h3 className="text-2xl font-bold text-primary">Online Payment Portal</h3>
           <p className="text-sm text-gray-500 font-medium">Use our secure student portal to pay via Credit/Debit card, UPI, or Net Banking. Transaction charges may apply as per bank norms.</p>

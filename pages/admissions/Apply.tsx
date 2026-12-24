@@ -5,6 +5,7 @@ import {
   Loader2, Sparkles, Building, Calendar, FileText
 } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
+import { ACADEMIC_YEAR, ACADEMIC_YEAR_SHORT } from '../../constants';
 
 declare global {
   interface Window {
@@ -39,7 +40,7 @@ const Apply: React.FC = () => {
 
     // Step 3: Course
     appliedCourse: '',
-    batch: '2026-27'
+    batch: ACADEMIC_YEAR_SHORT
   });
 
   useEffect(() => {
@@ -364,7 +365,7 @@ const Apply: React.FC = () => {
                 </div>
                 <div>
                   <h4 className="font-black text-primary">Academic Session</h4>
-                  <p className="text-sm text-neutralText/60 opacity-60">You are applying for the <span className="font-bold text-primary opacity-100">2026-27</span> academic batch.</p>
+                  <p className="text-sm text-neutralText/60 opacity-60">You are applying for the <span className="font-bold text-primary opacity-100">{ACADEMIC_YEAR}</span> academic batch.</p>
                 </div>
               </div>
               <div className="bg-secondary/5 p-6 rounded-3xl border border-secondary/10 flex items-start gap-4">
@@ -398,7 +399,7 @@ const Apply: React.FC = () => {
               <p className="text-neutralText/60 opacity-60">Finalize your application by completing the payment.</p>
             </div>
 
-            <div className="bg-gray-50 p-8 rounded-[2.5rem] border border-gray-100 max-w-sm mx-auto">
+            <div className="bg-gray-50 p-8 rounded-2xl border border-gray-100 max-w-sm mx-auto">
               <div className="flex justify-between items-center mb-6">
                 <span className="text-neutralText/60 opacity-60 font-bold uppercase text-xs tracking-widest">Amount Payable</span>
                 <span className="text-2xl font-black text-primary">₹{parseInt(applicationFee).toLocaleString()}</span>
@@ -450,7 +451,7 @@ const Apply: React.FC = () => {
             <p className="text-xl text-neutralText/60 opacity-60 max-w-md mx-auto mb-10 leading-relaxed">
               Congratulations {formData.firstName}! Your application for <span className="font-bold text-primary opacity-100">{formData.appliedCourse}</span> has been successfully received.
             </p>
-            <div className="bg-gray-50 p-8 rounded-[3rem] border border-gray-100 max-w-md mx-auto mb-12">
+            <div className="bg-gray-50 p-8 rounded-2xl border border-gray-100 max-w-md mx-auto mb-12">
               <div className="text-left space-y-4">
                 <div className="flex justify-between">
                   <span className="text-neutralText/40 opacity-40 text-sm">Payment reference</span>
@@ -482,7 +483,7 @@ const Apply: React.FC = () => {
         <div className="max-w-4xl mx-auto">
           {/* Header */}
           <div className="text-center mb-16">
-            <h1 className="text-4xl md:text-6xl font-black text-primary mb-4 leading-tight">Apply for <br /><span className="text-secondary">Admission 2026</span></h1>
+            <h1 className="text-4xl md:text-6xl font-black text-primary mb-4 leading-tight">Apply for <br /><span className="text-secondary">Admission {ACADEMIC_YEAR}</span></h1>
             <p className="text-neutralText/60 opacity-60 max-w-lg mx-auto">Fill the form below to start your professional journey at KCGI Bengaluru.</p>
           </div>
 
@@ -531,7 +532,7 @@ const Apply: React.FC = () => {
           )}
 
           {/* Form Card */}
-          <div className="bg-white p-8 md:p-12 rounded-[4rem] shadow-2xl shadow-primary/5 border border-white relative overflow-hidden">
+          <div className="bg-white p-8 md:p-12 rounded-2xl shadow-2xl shadow-primary/5 border border-white relative overflow-hidden">
             {/* Background elements */}
             <div className="absolute top-0 right-0 w-64 h-64 bg-secondary/5 rounded-full -translate-y-1/2 translate-x-1/2 blur-3xl -z-10"></div>
             <div className="absolute bottom-0 left-0 w-64 h-64 bg-primary/5 rounded-full translate-y-1/2 -translate-x-1/2 blur-3xl -z-10"></div>

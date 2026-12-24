@@ -9,7 +9,7 @@
  *
  * Keep this file free of browser-only APIs: it also runs in Node during the build.
  */
-import { INSTITUTIONS } from '../constants';
+import { INSTITUTIONS, ACADEMIC_YEAR, ACADEMIC_YEAR_SHORT, ADMISSION_START_YEAR } from '../constants';
 import type { Institution } from '../types';
 
 export const SITE_URL = 'https://kcgiedu.org';
@@ -71,7 +71,7 @@ export const HOME_FAQ: { q: string; a: string }[] = [
   },
   {
     q: 'How do I apply for admission at KCGI?',
-    a: 'Apply online at kcgiedu.org/apply, send an admission enquiry at kcgiedu.org/admissions/enquiry, or call 080808 33000. Admissions for 2026-27 are open.',
+    a: `Apply online at kcgiedu.org/apply, send an admission enquiry at kcgiedu.org/admissions/enquiry, or call 080808 33000. Admissions for ${ACADEMIC_YEAR} are open.`,
   },
   {
     q: 'What is the official website of KCGI?',
@@ -96,7 +96,7 @@ export interface PageSeo {
 export const ROUTES: Record<string, PageSeo> = {
   '/': {
     title: 'KCGI | Karnataka College Group of Institutions, Bangalore',
-    description: 'Official website of KCGI (Karnataka College Group of Institutions), Yelahanka, Bengaluru. 11 institutions since 1997: Pharmacy, Nursing, Physiotherapy, Law, MBA, B.Ed, PU & CBSE.',
+    description: 'Official website of KCGI (Karnataka College Group of Institutions), Yelahanka, Bengaluru: 11 colleges and schools since 1997, from pharmacy to law and MBA.',
     h1: 'KCGI – Karnataka College Group of Institutions, Yelahanka, Bengaluru',
     label: 'Home',
     priority: 1.0,
@@ -104,7 +104,7 @@ export const ROUTES: Record<string, PageSeo> = {
   },
 
   // About
-  '/about': { title: 'About KCGI | Karnataka College Group of Institutions, Bengaluru', description: 'Managed by the Karnataka Educational Trust since 1997, KCGI runs 11 institutions in healthcare, law, management, education and schooling on one Yelahanka campus.', label: 'About', h1: 'About the Group', priority: 0.8 },
+  '/about': { title: 'About KCGI | Karnataka College Group of Institutions, Bengaluru', description: 'Run by the Karnataka Educational Trust since 1997, KCGI has 11 institutions in healthcare, law, management, education and schooling on one Yelahanka campus.', label: 'About', h1: 'About the Group', priority: 0.8 },
   '/about/overview': { title: 'Overview of KCGI Campus, Yelahanka | About KCGI', description: 'An overview of the Karnataka College Group of Institutions campus in Yelahanka, Bengaluru: institutions, infrastructure and educational philosophy.', label: 'Overview', priority: 0.5 },
   '/about/history': { title: 'Our History Since 1997 | Karnataka College Group of Institutions', description: 'Milestones of the Karnataka Educational Trust and KCGI, from its founding in 1997 to 11 institutions in North Bengaluru.', label: 'History', priority: 0.5 },
   '/about/vision': { title: 'Vision & Mission | KCGI Bengaluru', description: 'The vision and mission of Karnataka College Group of Institutions: shaping skilled, ethical professionals in healthcare, law, management and education.', label: 'Vision & Mission', priority: 0.4 },
@@ -116,35 +116,35 @@ export const ROUTES: Record<string, PageSeo> = {
   '/about/future-vision': { title: 'Future Vision 2030 | KCGI Bengaluru', description: 'The KCGI roadmap to 2030: new programmes, infrastructure and partnerships planned for our Yelahanka campus.', label: 'Future Vision', priority: 0.3 },
 
   // Academics
-  '/academics': { title: 'KCGI Courses | Pharmacy, Nursing, Law, MBA & Physiotherapy, Bangalore', description: 'All programmes at KCGI: D.Pharm, B.Pharm, Pharm D, M.Pharm, GNM, B.Sc and M.Sc Nursing, BPT, MPT, B.Sc MLT, LL.B, MBA, BBA, BCA, B.Com, B.Ed, PU and CBSE schooling.', label: 'Academics', h1: 'KCGI Academics & Courses', priority: 0.8 },
-  '/academics/ug-programs': { title: 'UG Courses in Bangalore | B.Pharm, B.Sc Nursing, BPT, BBA, BCA | KCGI', description: 'Undergraduate degrees at KCGI Yelahanka: B.Pharm, B.Sc Nursing, BPT, B.Sc MLT/MIT/AT, LL.B, BBA, BCA and B.Com. Eligibility, duration and admissions 2026.', label: 'UG Programs', priority: 0.8 },
-  '/academics/pg-programs': { title: 'PG Courses in Bangalore | M.Pharm, Pharm D, M.Sc Nursing, MPT, MBA | KCGI', description: 'Postgraduate programmes at KCGI Bengaluru: M.Pharm, Pharm D, M.Sc Nursing, MPT and MBA. Eligibility, duration and admissions 2026.', label: 'PG Programs', priority: 0.8 },
-  '/academics/diploma-pu-programs': { title: 'Diploma & PU Courses in Bangalore | D.Pharm, GNM, Paramedical, PUC | KCGI', description: 'D.Pharm, GNM nursing, paramedical diplomas and PU Science & Commerce at KCGI, Yelahanka, Bengaluru.', label: 'Diploma & PU', priority: 0.7 },
+  '/academics': { title: 'KCGI Courses | Pharmacy, Nursing, Law, MBA & More, Bangalore', description: 'All KCGI programmes: D.Pharm, B.Pharm, Pharm D, M.Pharm, GNM, B.Sc and M.Sc Nursing, BPT, MPT, B.Sc MLT, LL.B, MBA, BBA, BCA, B.Com, B.Ed, PU and CBSE.', label: 'Academics', h1: 'KCGI Academics & Courses', priority: 0.8 },
+  '/academics/ug-programs': { title: 'UG Courses in Bangalore | B.Pharm, B.Sc Nursing, BPT, BBA | KCGI', description: `Undergraduate degrees at KCGI Yelahanka: B.Pharm, B.Sc Nursing, BPT, B.Sc MLT/MIT/AT, LL.B, BBA, BCA and B.Com. Eligibility, duration and admissions ${ADMISSION_START_YEAR}.`, label: 'UG Programs', priority: 0.8 },
+  '/academics/pg-programs': { title: 'PG Courses in Bangalore | M.Pharm, Pharm D, MSc Nursing | KCGI', description: `Postgraduate programmes at KCGI Bengaluru: M.Pharm, Pharm D, M.Sc Nursing, MPT and MBA. Eligibility, duration and admissions ${ADMISSION_START_YEAR}.`, label: 'PG Programs', priority: 0.8 },
+  '/academics/diploma-pu-programs': { title: 'Diploma & PU Courses in Bangalore | D.Pharm, GNM, PUC | KCGI', description: 'D.Pharm, GNM nursing, paramedical diplomas and PU Science & Commerce at KCGI, Yelahanka, Bengaluru.', label: 'Diploma & PU', priority: 0.7 },
   '/academics/teaching-methodology': { title: 'Teaching Methodology | KCGI Bengaluru', description: 'How we teach at KCGI: practical, clinical and case-based learning with digital classrooms and modern labs.', label: 'Teaching Methodology', priority: 0.3 },
-  '/academics/academic-calendar': { title: 'Academic Calendar 2026-27 | KCGI Bengaluru', description: 'Term dates, examination schedules and holidays for all KCGI institutions for the 2026-27 academic year.', label: 'Academic Calendar', priority: 0.4, changefreq: 'monthly' },
+  '/academics/academic-calendar': { title: `Academic Calendar ${ACADEMIC_YEAR} | KCGI Bengaluru`, description: `Term dates, examination schedules and holidays for all KCGI institutions for the ${ACADEMIC_YEAR} academic year.`, label: 'Academic Calendar', priority: 0.4, changefreq: 'monthly' },
   '/academics/evaluation-system': { title: 'Evaluation & Examination System | KCGI Bengaluru', description: 'Internal assessment, university examinations and grading followed across KCGI institutions.', label: 'Evaluation System', priority: 0.3 },
   '/academics/research': { title: 'Research & Innovation | KCGI Bengaluru', description: 'Research labs, projects and publications in pharmacy, nursing and allied health sciences at KCGI.', label: 'Research', priority: 0.4 },
   '/academics/rules-regulations': { title: 'Rules & Regulations | KCGI Bengaluru', description: 'Attendance policy, code of conduct and anti-ragging rules for students at KCGI.', label: 'Rules & Regulations', priority: 0.3 },
   '/academics/the-edge': { title: 'Why Choose KCGI? | The KCGI Edge', description: 'What sets Karnataka College Group of Institutions apart: one campus, 11 institutions, clinical training and placement support in North Bengaluru.', label: 'The KCGI Edge', priority: 0.5 },
 
   // Admissions
-  '/admissions': { title: 'KCGI Admissions 2026-27 Open | Apply Online, Bengaluru', description: 'Apply for 2026-27 admission to Pharmacy, Nursing, Physiotherapy, Allied Health, Law, MBA, BBA, BCA, B.Ed, PU and CBSE school at KCGI, Yelahanka.', label: 'Admissions', h1: 'KCGI Admissions 2026-27', priority: 0.9, changefreq: 'weekly' },
-  '/admissions/process': { title: 'Admission Process 2026 | KCGI Bengaluru', description: 'Step-by-step admission process at KCGI: enquiry, application, document verification, fee payment and enrolment.', label: 'Admission Process', priority: 0.7 },
+  '/admissions': { title: `KCGI Admissions ${ACADEMIC_YEAR} Open | Apply Online, Bengaluru`, description: `Apply for ${ACADEMIC_YEAR} admission to Pharmacy, Nursing, Physiotherapy, Allied Health, Law, MBA, BBA, BCA, B.Ed, PU and CBSE school at KCGI, Yelahanka.`, label: 'Admissions', h1: `KCGI Admissions ${ACADEMIC_YEAR}`, priority: 0.9, changefreq: 'weekly' },
+  '/admissions/process': { title: `Admission Process ${ADMISSION_START_YEAR} | KCGI Bengaluru`, description: 'Step-by-step admission process at KCGI: enquiry, application, document verification, fee payment and enrolment.', label: 'Admission Process', priority: 0.7 },
   '/admissions/eligibility': { title: 'Eligibility Criteria for All Courses | KCGI Admissions', description: 'Eligibility for B.Pharm, D.Pharm, B.Sc Nursing, GNM, BPT, LL.B, MBA, BBA, BCA, B.Ed and PU admission at KCGI Bengaluru.', label: 'Eligibility', priority: 0.7 },
   '/admissions/documents': { title: 'Documents Required for Admission | KCGI Bengaluru', description: 'Checklist of documents needed for admission at KCGI, including RGUHS, BCU and KSLU course requirements.', label: 'Documents Required', priority: 0.6 },
-  '/admissions/enquiry': { title: 'Admission Enquiry | KCGI Bengaluru', description: 'Send an admission enquiry to Karnataka College Group of Institutions. Our counsellors will call you back about courses, fees and eligibility.', label: 'Enquiry', priority: 0.7 },
-  '/admissions/prospectus': { title: 'Request Course Guide 2026-27 | KCGI Bengaluru', description: 'Request the current KCGI course guide for programme details, facilities and admission information for 2026-27.', label: 'Course Guide', priority: 0.6 },
+  '/admissions/enquiry': { title: `Admission Enquiry ${ACADEMIC_YEAR} | KCGI Bengaluru`, description: `Send an admission enquiry to Karnataka College Group of Institutions for ${ACADEMIC_YEAR}. Our counsellors will call you back about courses, fees and eligibility.`, label: 'Enquiry', priority: 0.7 },
+  '/admissions/prospectus': { title: `Request Course Guide ${ACADEMIC_YEAR} | KCGI Bengaluru`, description: `Request the current KCGI course guide for programme details, facilities and admission information for ${ACADEMIC_YEAR}.`, label: 'Course Guide', priority: 0.6 },
   '/admissions/international': { title: 'International & Out-of-State Admissions | KCGI Bengaluru', description: 'Admission guidance for international students and students from Kerala, Andhra Pradesh, Telangana and other states at KCGI Bengaluru.', label: 'International Admissions', priority: 0.6 },
-  '/admissions/fees': { title: 'KCGI Fees Structure 2026-27 | Course-wise Fee Enquiry', description: 'How fees work at Karnataka College Group of Institutions (KCGI), Bengaluru: tuition, lab, library and exam fees by course and quota. Request a course-wise fee breakup.', label: 'Fees Structure', priority: 0.7 },
+  '/admissions/fees': { title: `KCGI Fees Structure ${ACADEMIC_YEAR} | Course-wise Fee Enquiry`, description: 'How fees work at KCGI (Karnataka College Group of Institutions), Bengaluru: tuition, lab, library and exam fees by course and quota. Request a fee breakup.', label: 'Fees Structure', priority: 0.7 },
   '/admissions/scholarships': { title: 'Scholarships & Financial Aid | KCGI Bengaluru', description: 'Merit, need-based and government scholarships available to students at Karnataka College Group of Institutions.', label: 'Scholarships', priority: 0.6 },
-  '/apply': { title: 'Apply Online | KCGI Admissions 2026-27', description: 'Apply online for 2026-27 admission to Karnataka College Group of Institutions, Bengaluru.', label: 'Apply Online', priority: 0.6 },
+  '/apply': { title: `Apply Online | KCGI Admissions ${ACADEMIC_YEAR}`, description: `Apply online for ${ACADEMIC_YEAR} admission to Karnataka College Group of Institutions, Bengaluru.`, label: 'Apply Online', priority: 0.6 },
 
   // Other
   '/placements': { title: 'KCGI Placements & Recruiters | Karnataka College Group, Bengaluru', description: 'Training and placements at KCGI: hospital, pharma and corporate recruiters, internships and career support.', label: 'Placements', priority: 0.7 },
   '/facilities': { title: 'KCGI Campus Facilities, Hostel & Transport | Yelahanka', description: 'Labs, library, separate hostels, transport, medical and sports facilities on the KCGI campus in Yelahanka, Bengaluru.', label: 'Facilities', priority: 0.7 },
   '/naac': { title: 'Quality & Academic Information | KCGI Bengaluru', description: 'Request verified programme-specific approval, affiliation, eligibility and fee information from Karnataka College Group of Institutions.', label: 'Quality Information', priority: 0.4 },
   '/news': { title: 'KCGI News & Events | Karnataka College Group of Institutions', description: 'Latest news, events, fests, seminars and achievements from Karnataka College Group of Institutions.', label: 'News & Events', priority: 0.5, changefreq: 'weekly' },
-  '/contact': { title: 'KCGI Contact Number & Address | Yelahanka, Bengaluru', description: 'Contact Karnataka College Group of Institutions: 33/2 Hegde Nagar Main Rd, Yelahanka, Bengaluru 560064. Call 080808 33000 or email info@kcgiedu.org.', label: 'Contact', h1: 'Contact KCGI', priority: 0.8 },
+  '/contact': { title: 'KCGI Contact Number & Address | Yelahanka, Bengaluru', description: 'Contact Karnataka College Group of Institutions: 33/2 Hegde Nagar Main Rd, Yelahanka, Bengaluru 560064. Call 080808 33000 or email admissions@kcgiedu.org.', label: 'Contact', h1: 'Contact KCGI', priority: 0.8 },
   '/privacy-policy': { title: 'Privacy Policy | KCGI Bengaluru', description: 'How Karnataka College Group of Institutions collects, uses and protects personal data from enquiries, applications and payments.', label: 'Privacy Policy', priority: 0.2, changefreq: 'yearly' },
   '/terms': { title: 'Terms & Conditions | KCGI Bengaluru', description: 'Terms for using the KCGI website, submitting admission enquiries and applications, and paying application fees online.', label: 'Terms & Conditions', priority: 0.2, changefreq: 'yearly' },
 };
@@ -168,16 +168,20 @@ const courseList = (inst: Institution, max = 5) =>
   inst.courses.slice(0, max).map(c => c.name).join(', ');
 
 export const institutionSeo = (inst: Institution): PageSeo => {
-  // Fit as many course names as possible into ~70 characters.
-  const title = [3, 2, 1]
-    .map(n => `${inst.name}, Bangalore | ${courseList(inst, n)} Admissions 2026`)
-    .find(t => t.length <= 75) ?? `${inst.name}, Bangalore | Admissions 2026`;
-  const description =
-    `${inst.name}, a KCGI institution in Yelahanka, Bengaluru. ` +
-    `Courses: ${courseList(inst, 6)}. Request current eligibility, fees and programme documents from Admissions.`;
+  // Google shows about 60-65 characters of a title and 155-160 of a description.
+  const title = [
+    `${inst.name}, Bangalore | ${courseList(inst, 2)} Admissions`,
+    `${inst.name}, Bangalore | ${courseList(inst, 2)}`,
+    `${inst.name}, Bangalore | ${courseList(inst, 1)} Admissions`,
+    `${inst.name}, Bangalore | Admissions ${ADMISSION_START_YEAR}`,
+    `${inst.name} | KCGI Bangalore`,
+  ].find(t => t.length <= 65) ?? inst.name;
+  const description = [6, 5, 4, 3, 2, 1]
+    .map(n => `${inst.name}, a KCGI institution in Yelahanka, Bengaluru. Courses: ${courseList(inst, n)}. Ask Admissions for eligibility and fees.`)
+    .find(d => d.length <= 160) ?? `${inst.name}, a KCGI institution in Yelahanka, Bengaluru.`;
   return {
-    title: title.length > 75 ? `${inst.name}, Bangalore | Admissions 2026` : title,
-    description: description.length > 170 ? description.slice(0, 167).replace(/[ ,.]+\S*$/, '') + '…' : description,
+    title,
+    description,
     h1: inst.name,
     label: inst.name,
     priority: 0.9,
@@ -264,7 +268,7 @@ export const siteNavigationSchema = () => ({
     {
       '@type': 'SiteNavigationElement',
       position: 1,
-      name: 'Admissions 2026-27',
+      name: `Admissions ${ACADEMIC_YEAR}`,
       description: 'Apply online, eligibility criteria, document requirements and admission procedures at KCGI.',
       url: `${SITE_URL}/admissions`,
     },
@@ -279,7 +283,7 @@ export const siteNavigationSchema = () => ({
       '@type': 'SiteNavigationElement',
       position: 3,
       name: 'Fees Structure',
-      description: 'Course-wise fees information, payment terms and fee enquiries for academic year 2026-27.',
+      description: `Course-wise fees information, payment terms and fee enquiries for academic year ${ACADEMIC_YEAR}.`,
       url: `${SITE_URL}/admissions/fees`,
     },
     {

@@ -9,35 +9,27 @@ export const AboutChairman: React.FC = () => (
     subtitle="A word from our visionary leader, Prof. Basavaraj Ramanal"
     icon={UserCheck}
   >
-    <section className="py-24 bg-white overflow-hidden">
-        <div className="container mx-auto px-6">
-          <div className="flex flex-col lg:flex-row gap-20 items-center">
-            <div className="lg:w-1/2 space-y-8">
-              
-              <h2 className="text-4xl md:text-5xl font-serif font-bold text-primary leading-tight"> Empowering Minds, Shaping Futures</h2>
-              <div className="prose prose-lg text-black font-bold leading-relaxed space-y-6">
-                <p>
-                  "Education is not just about earning degrees; it is about character building and preparing for the challenges of life. At Karnataka College Group, we provide an environment where students are encouraged to think independently and innovate."
-                </p>
-                <p>
-                  "Our legacy of 30 years is a testament to the trust of thousands of parents. We remain committed to providing world-class infrastructure and pedagogical support to our students."
-                </p>
-              </div>
-              <div className="pt-8 border-t border-gray-100">
-                <h4 className="text-2xl font-bold text-primary">Prof. Basavaraj Ramanal</h4>
-                <p className="text-xs font-black uppercase text-secondary tracking-[0.3em] mt-2">Chairman of KCGI</p>
-                
-              </div>
-            </div>
-            <div className="lg:w-1/2 relative">
-               <div className="aspect-[3/4] rounded-3xl overflow-hidden shadow-2xl relative z-10">
-                 <img src="/assets/images/opt/chairman-dml3ot.webp" className="w-full h-full object-cover object-top transform hover:scale-105 transition-transform duration-1000" alt="Chairman Prof. Basavaraj Ramanal" />
-               </div>
-               <div className="absolute -bottom-10 -right-10 w-64 h-64 bg-secondary/10 rounded-full blur-3xl z-0" />
-               <div className="absolute -top-10 -left-10 w-64 h-64 bg-primary/10 rounded-full blur-3xl z-0" />
-            </div>
-          </div>
+    <div className="flex flex-col lg:flex-row gap-10 lg:gap-14 items-center">
+      <div className="lg:w-3/5 space-y-6">
+        <h2 className="text-3xl md:text-4xl font-serif font-bold text-primary leading-tight">Empowering Minds, Shaping Futures</h2>
+        <div className="text-customText leading-relaxed space-y-4 text-base md:text-lg">
+          <p>
+            "Education is not just about earning degrees; it is about character building and preparing for the challenges of life. At Karnataka College Group, we provide an environment where students are encouraged to think independently and innovate."
+          </p>
+          <p className="text-mutedText">
+            "Our legacy of nearly three decades is a testament to the trust of thousands of parents. We remain committed to providing strong infrastructure and pedagogical support to our students."
+          </p>
         </div>
-      </section>
+        <div className="pt-6 border-t border-gray-200">
+          <h4 className="text-xl font-bold text-primary">Prof. Basavaraj Ramanal</h4>
+          <p className="text-xs font-semibold uppercase text-[#A35400] tracking-widest mt-1">Chairman of KCGI</p>
+        </div>
+      </div>
+      <div className="lg:w-2/5">
+        <div className="aspect-[3/4] rounded-2xl overflow-hidden shadow-lg border border-gray-200/80">
+          <img src="/assets/images/opt/chairman-dml3ot.webp" className="w-full h-full object-cover object-top" alt="Chairman Prof. Basavaraj Ramanal" />
+        </div>
+      </div>
+    </div>
   </AboutLayout>
 );
